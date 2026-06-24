@@ -1,13 +1,42 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+import java.util.Scanner;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("--- Nhập phân số thứ nhất (a/b) ---");
+        System.out.print("Nhập tử số (a): ");
+        int a = scanner.nextInt();
+        System.out.print("Nhập mẫu số (b): ");
+        int b = scanner.nextInt();
+
+        System.out.println("\n--- Nhập phân số thứ hai (c/d) ---");
+        System.out.print("Nhập tử số (c): ");
+        int c = scanner.nextInt();
+        System.out.print("Nhập mẫu số (d): ");
+        int d = scanner.nextInt();
+
+        // Kiểm tra mẫu số khác 0
+        if (b == 0 || d == 0) {
+            System.out.println("\nLỗi: Mẫu số không được bằng 0!");
+        } else {
+            int tuSoMoi, mauSoMoi;
+
+            // Xử lý riêng trường hợp cùng mẫu số
+            if (b == d && a + c==b) {
+                tuSoMoi = a + c; // Chỉ cộng tử số
+                mauSoMoi = b;    // Giữ nguyên mẫu số
+            } else {
+                // Xử lý trường hợp khác mẫu số (nhân chéo)
+                tuSoMoi = (a * d) + (c * b);
+                mauSoMoi = b * d;
+            }
+
+            // In kết quả
+            System.out.println("\n--- Kết quả ---");
+            System.out.println("Tổng của hai phân số " + a + "/" + b + " và " + c + "/" + d + " là: " + tuSoMoi + "/" + mauSoMoi);
+        }
+
+        scanner.close();
+    }
 }
